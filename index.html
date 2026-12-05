@@ -43,6 +43,9 @@
     </nav>
 
     <header class="top-links">
+      <button type="button" class="top-link-btn" data-resume-open aria-haspopup="dialog" aria-controls="resume-overlay">
+        Resume
+      </button>
       <a href="mailto:aakash.vermaa06@gmail.com">Mail</a>
       <a href="https://github.com/akaashvermaa" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a
@@ -164,30 +167,6 @@
                 <ul class="tags">
                   <li>Product</li>
                   <li>Full Stack</li>
-                  <li>AI</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="row project">
-              <div class="row-main">
-                <h3 class="row-title">
-                  <a class="row-link" href="https://github.com/akaashvermaa/Resume_Builder" target="_blank" rel="noopener noreferrer">ResumeAI</a>
-                </h3>
-                <p class="row-sub">AI job application copilot</p>
-              </div>
-              <p class="row-meta">In progress</p>
-              <div class="row-body">
-                <p>
-                  Turns a master profile and a job description into tailored
-                  resumes, cover letters, ATS analysis, skill gap reports and
-                  interview preparation.
-                </p>
-                <ul class="tags">
-                  <li>Next.js</li>
-                  <li>TypeScript</li>
-                  <li>PostgreSQL</li>
-                  <li>Prisma</li>
                   <li>AI</li>
                 </ul>
               </div>
@@ -355,6 +334,225 @@
         </div>
       </section>
     </main>
+
+    <!-- Interactive Resume Dossier -->
+    <div
+      id="resume-overlay"
+      class="resume-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resume-dialog-title"
+      hidden
+    >
+      <div class="resume-bar">
+        <div class="resume-bar-left">
+          <span class="resume-badge">Curriculum Vitae · 2026</span>
+        </div>
+
+        <div class="resume-bar-actions">
+          <button type="button" class="resume-action" data-resume-copy-email>
+            Copy Email
+          </button>
+          <a
+            class="resume-action"
+            href="assets/download.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Print / PDF
+          </a>
+          <button
+            type="button"
+            class="resume-close"
+            data-resume-close
+            aria-label="Close resume"
+          >
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="resume-scroll">
+        <article class="resume-sheet">
+          <div class="cv-layout">
+            <!-- Left Sticky Profile & Skills Sidebar -->
+            <aside class="cv-sidebar">
+              <div class="cv-card cv-identity">
+                <p class="resume-kicker">Curriculum Vitae</p>
+                <h2 id="resume-dialog-title" class="cv-name">Akash Verma</h2>
+                <p class="cv-role">Full Stack Developer · AI &amp; Web</p>
+
+                <ul class="cv-contact-list">
+                  <li>
+                    <span class="cv-label">Location</span>
+                    <span>Jharkhand, India</span>
+                  </li>
+                  <li>
+                    <span class="cv-label">Phone</span>
+                    <a href="tel:+916205316959">+91 6205316959</a>
+                  </li>
+                  <li>
+                    <span class="cv-label">Email</span>
+                    <a href="mailto:aakash.vermaa06@gmail.com">aakash.vermaa06@gmail.com</a>
+                  </li>
+                  <li>
+                    <span class="cv-label">Links</span>
+                    <span class="cv-inline-links">
+                      <a href="https://www.linkedin.com/in/akashverma-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                      <span>/</span>
+                      <a href="https://github.com/akaashvermaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="cv-card">
+                <h3 class="cv-card-title">Education</h3>
+                <p class="cv-edu-school">Asansol Engineering College</p>
+                <p class="cv-edu-degree">Bachelor of Technology in Information Technology</p>
+                <div class="cv-edu-meta">
+                  <span>Expected August 2028</span>
+                  <span>CGPA: 8.2/10.00 (Sem 4)</span>
+                </div>
+                <p class="cv-coursework">
+                  <strong>Coursework:</strong> Data Structures &amp; Algorithms, Database Management Systems, Operating Systems, Computer Networks, Software Engineering
+                </p>
+              </div>
+
+              <div class="cv-card">
+                <h3 class="cv-card-title">Technical Skills</h3>
+                <div class="cv-skills-list">
+                  <div class="cv-skill-group" data-tags="fullstack ai frontend">
+                    <span class="cv-skill-label">Languages</span>
+                    <span class="cv-skill-items">C++, JavaScript, TypeScript, Python, SQL</span>
+                  </div>
+                  <div class="cv-skill-group" data-tags="frontend fullstack">
+                    <span class="cv-skill-label">Frontend</span>
+                    <span class="cv-skill-items">React, Next.js, HTML, CSS</span>
+                  </div>
+                  <div class="cv-skill-group" data-tags="fullstack">
+                    <span class="cv-skill-label">Backend</span>
+                    <span class="cv-skill-items">Node.js, Express, Flask</span>
+                  </div>
+                  <div class="cv-skill-group" data-tags="fullstack">
+                    <span class="cv-skill-label">Databases</span>
+                    <span class="cv-skill-items">PostgreSQL, Supabase</span>
+                  </div>
+                  <div class="cv-skill-group" data-tags="ai">
+                    <span class="cv-skill-label">AI / LLM</span>
+                    <span class="cv-skill-items">LLM APIs, RAG, Embeddings</span>
+                  </div>
+                  <div class="cv-skill-group" data-tags="fullstack ai frontend">
+                    <span class="cv-skill-label">Tools</span>
+                    <span class="cv-skill-items">Git, GitHub, Vercel</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Main Content Canvas -->
+            <div class="cv-main">
+              <section class="cv-summary-block">
+                <h3 class="cv-block-title">Professional Summary</h3>
+                <p class="cv-summary-text">
+                  Hands-on experience building web applications and AI-powered projects, with a strong foundation in software development, programming, data structures, algorithms, and databases. Brings a practical approach to solving problems and building reliable solutions.
+                </p>
+              </section>
+
+              <section class="cv-projects-block">
+                <div class="cv-projects-header">
+                  <h3 class="cv-block-title">Projects</h3>
+                  <div class="resume-lens-pills" role="group" aria-label="Filter projects by focus">
+                    <button type="button" class="lens-pill is-active" data-lens="all">All</button>
+                    <button type="button" class="lens-pill" data-lens="fullstack">Full Stack</button>
+                    <button type="button" class="lens-pill" data-lens="ai">AI &amp; LLMs</button>
+                    <button type="button" class="lens-pill" data-lens="frontend">UI &amp; Systems</button>
+                  </div>
+                </div>
+
+                <div class="cv-project-grid">
+                  <article class="cv-project-card" data-tags="fullstack frontend">
+                    <div class="cv-project-top">
+                      <h4>Lightning Share</h4>
+                      <div class="cv-project-links">
+                        <a href="https://github.com/akaashvermaa/Lightning-Share" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                      </div>
+                    </div>
+                    <ul class="resume-bullets">
+                      <li>Built a local-network file transfer application using TCP/TLS and a custom binary protocol for direct device-to-device transfers.</li>
+                      <li>Implemented mDNS peer discovery, resumable file transfers, folder sharing, and BLAKE3 integrity verification.</li>
+                      <li>Developed a React dashboard with WebSocket-based real-time transfer and network telemetry.</li>
+                    </ul>
+                    <ul class="tags">
+                      <li>React</li>
+                      <li>TypeScript</li>
+                      <li>Node.js</li>
+                      <li>TCP</li>
+                      <li>TLS</li>
+                      <li>WebSockets</li>
+                      <li>mDNS</li>
+                      <li>BLAKE3</li>
+                    </ul>
+                  </article>
+
+                  <article class="cv-project-card" data-tags="frontend">
+                    <div class="cv-project-top">
+                      <h4>AMMILY</h4>
+                      <div class="cv-project-links">
+                        <a href="https://clothing-brand-delta.vercel.app/" target="_blank" rel="noopener noreferrer">Live Project ↗</a>
+                        <a href="https://github.com/akaashvermaa" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                      </div>
+                    </div>
+                    <ul class="resume-bullets">
+                      <li>Developed a fully responsive e-commerce web application using Next.js and TypeScript.</li>
+                      <li>Implemented dynamic product browsing, filtering, and search functionality.</li>
+                      <li>Translated Figma designs into production-ready responsive interfaces.</li>
+                    </ul>
+                    <ul class="tags">
+                      <li>Next.js</li>
+                      <li>TypeScript</li>
+                    </ul>
+                  </article>
+
+                  <article class="cv-project-card" data-tags="ai frontend">
+                    <div class="cv-project-top">
+                      <h4>PromptVault</h4>
+                      <div class="cv-project-links">
+                        <a href="https://prompt-one-rho.vercel.app/" target="_blank" rel="noopener noreferrer">Live Project ↗</a>
+                        <a href="https://github.com/akaashvermaa" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                      </div>
+                    </div>
+                    <ul class="resume-bullets">
+                      <li>Built a structured prompt library with 96+ prompts across 7 categories with instant search and client-side filtering.</li>
+                      <li>Implemented a lightweight architecture using strongly typed JSON data structures.</li>
+                      <li>Deployed the application using Vercel with a responsive user interface.</li>
+                    </ul>
+                    <ul class="tags">
+                      <li>Next.js</li>
+                      <li>TypeScript</li>
+                      <li>Vercel</li>
+                    </ul>
+                  </article>
+
+                  <article class="cv-project-card" data-tags="fullstack ai">
+                    <div class="cv-project-top">
+                      <h4>Premolar AI</h4>
+                      <div class="cv-project-links">
+                        <a href="https://www.premolarai.com/" target="_blank" rel="noopener noreferrer">Project Site ↗</a>
+                      </div>
+                    </div>
+                    <ul class="resume-bullets">
+                      <li>Built the frontend for a dental practice management application covering patient records, clinic operations, and daily workflows.</li>
+                      <li>Engineered appointment booking and payment transaction flows to reduce repetitive manual clinic administration.</li>
+                    </ul>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
 
     <script src="main.js"></script>
   </body>

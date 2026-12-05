@@ -58,5 +58,70 @@ function setMenu(open) {
 menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 navLinks.forEach((link) => link.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setMenu(false);
+  if (event.key === "Escape") {
+    setMenu(false);
+    if (resumeOverlay && !resumeOverlay.hidden) closeResume();
+  }
+});
+
+/* Interactive Resume Dossier */
+const resumeOverlay = document.querySelector("#resume-overlay");
+const resumeOpenButtons = document.querySelectorAll("[data-resume-open]");
+const resumeCloseButton = resumeOverlay?.querySelector("[data-resume-close]");
+const lensButtons = resumeOverlay?.querySelectorAll("[data-lens]") ?? [];
+const filterableItems = resumeOverlay?.querySelectorAll("[data-tags]") ?? [];
+let lastFocusedElement = null;
+
+function openResume(trigger) {
+  if (!resumeOverlay) return;
+  lastFocusedElement = trigger || document.activeElement;
+  resumeOverlay.hidden = false;
+  resumeOverlay.setAttribute("data-state", "open");
+  document.body.classList.add("resume-open");
+  setMenu(false);
+  resumeCloseButton?.focus();
+}
+
+function closeResume() {
+  if (!resumeOverlay) return;
+  resumeOverlay.hidden = true;
+  resumeOverlay.removeAttribute("data-state");
+  document.body.classList.remove("resume-open");
+  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+    lastFocusedElement.focus();
+  }
+}
+
+resumeOpenButtons.forEach((btn) => {
+  btn.addEventListener("click", () => openResume(btn));
+});
+
+resumeCloseButton?.addEventListener("click", closeResume);
+
+lensButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const lens = btn.getAttribute("data-lens");
+    lensButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+    filterableItems.forEach((item) => {
+      if (lens === "all") {
+        item.classList.remove("is-dimmed");
+        return;
+      }
+      const tags = (item.getAttribute("data-tags") || "").split(" ");
+      item.classList.toggle("is-dimmed", !tags.includes(lens));
+    });
+  });
+});
+
+function flashButtonLabel(button, temporaryText) {
+  const original = button.textContent;
+  button.textContent = temporaryText;
+  window.setTimeout(() => {
+    button.textContent = original;
+  }, 1600);
+}
+
+resumeOverlay?.querySelector("[data-resume-copy-email]")?.addEventListener("click", (event) => {
+  navigator.clipboard?.writeText("aakash.vermaa06@gmail.com");
+  flashButtonLabel(event.currentTarget, "Copied!");
 });
