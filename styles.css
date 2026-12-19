@@ -70,22 +70,26 @@ button:focus-visible {
 
 /* ---------- Navigation ---------- */
 
-/* Difference blend keeps links readable over the photo, flat colour and panels. */
-.top-links,
-.site-nav {
+.site-header {
   position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
-  color: #fff;
-  mix-blend-mode: difference;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
   font-size: 0.875rem;
 }
 
 .top-links {
-  top: 0;
-  right: 0;
   display: flex;
+  align-items: center;
   gap: 1.15rem;
-  padding: 1.5rem;
 }
 
 .top-links a,
@@ -138,9 +142,7 @@ button:focus-visible {
 }
 
 .site-nav {
-  top: 0;
-  left: 0;
-  padding: 1.5rem;
+  position: relative;
 }
 
 .menu-btn {
@@ -153,18 +155,25 @@ button:focus-visible {
 }
 
 .site-nav ul {
+  position: absolute;
+  top: calc(100% + 1.25rem);
+  left: -1.5rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  min-width: 11rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   opacity: 0;
-  transform: translateY(-1rem);
+  transform: translateY(-0.5rem);
   visibility: hidden;
   transition:
-    opacity 0.3s,
-    transform 0.3s,
-    visibility 0.3s;
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
 }
 
 .site-nav.open ul {
@@ -288,7 +297,8 @@ button:focus-visible {
   margin: 0;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end;
+  align-self: end;
   width: 100%;
   animation: fade 0.8s var(--ease-out) 0.2s both;
 }
@@ -296,13 +306,13 @@ button:focus-visible {
 .hero-portrait {
   display: block;
   width: 100%;
-  max-width: 19rem;
-  max-height: 52dvh;
+  max-width: 24rem;
+  max-height: 58dvh;
   height: auto;
   object-fit: contain;
-  object-position: center;
+  object-position: bottom center;
   /* Push near-black studio backdrop to pure #000 so it blends seamlessly with --bg. */
-  filter: grayscale(1) contrast(1.12) brightness(0.98);
+  filter: grayscale(1) contrast(1.18) brightness(0.95);
   mix-blend-mode: lighten;
 }
 
@@ -313,7 +323,7 @@ button:focus-visible {
   gap: 2rem;
   width: 100%;
   max-width: 84rem;
-  margin: 2rem auto 0;
+  margin: 0 auto;
   padding: 1.5rem 0 2rem;
   border-top: 1px solid var(--line);
   animation: fade 0.5s ease-out 0.65s both;
@@ -660,16 +670,12 @@ button:focus-visible {
 /* ---------- Larger screens ---------- */
 
 @media (min-width: 768px) {
-  .top-links {
-    gap: 1.5rem;
-    padding: 2rem 3rem;
+  .site-header {
+    padding: 1.5rem 3rem;
   }
 
-  /* Section links sit horizontally in the top-left navigation. */
-  .site-nav {
-    top: 0;
-    left: 0;
-    padding: 2rem 3rem;
+  .top-links {
+    gap: 1.5rem;
   }
 
   .menu-btn {
@@ -677,10 +683,14 @@ button:focus-visible {
   }
 
   .site-nav ul {
+    position: static;
     flex-direction: row;
     align-items: center;
     gap: 1.5rem;
-    margin-top: 0;
+    min-width: 0;
+    padding: 0;
+    background: none;
+    border: 0;
     opacity: 1;
     transform: none;
     visibility: visible;
@@ -695,7 +705,7 @@ button:focus-visible {
   }
 
   .hero {
-    padding: 6.5rem 3rem 0;
+    padding: 4.5rem 3rem 0;
   }
 
   .hero-grid {
@@ -703,17 +713,21 @@ button:focus-visible {
     gap: 2.5rem;
   }
 
+  .hero-copy {
+    padding: 2rem 0 3rem;
+  }
+
   .name {
-    font-size: clamp(3.75rem, 7vw, 6.75rem);
+    font-size: clamp(4rem, 7.8vw, 8rem);
   }
 
   .hero-media {
-    justify-content: flex-end;
+    justify-content: center;
   }
 
   .hero-portrait {
-    max-width: 24rem;
-    max-height: min(64dvh, 33rem);
+    max-width: 34rem;
+    max-height: 76dvh;
   }
 
   .hero-facts {
@@ -731,12 +745,8 @@ button:focus-visible {
 }
 
 @media (min-width: 1024px) {
-  .top-links {
-    padding: 2.25rem 4rem;
-  }
-
-  .site-nav {
-    padding: 2.25rem 4rem;
+  .site-header {
+    padding: 1.5rem 4rem;
   }
 
   .site-nav ul {
@@ -744,11 +754,11 @@ button:focus-visible {
   }
 
   .hero {
-    padding: 7rem 4rem 0;
+    padding: 4.5rem 4rem 0;
   }
 
   .hero-grid {
-    gap: 4rem;
+    gap: 3rem;
     max-width: none;
   }
 
@@ -757,12 +767,12 @@ button:focus-visible {
   }
 
   .name {
-    font-size: clamp(4.75rem, 7.2vw, 7.5rem);
+    font-size: clamp(5rem, 8.2vw, 9.5rem);
   }
 
   .hero-portrait {
-    max-width: 27rem;
-    max-height: min(66dvh, 36rem);
+    max-width: 44rem;
+    max-height: 78dvh;
   }
 
   /* Heading on the left, held in view while the text on the right scrolls past. */
