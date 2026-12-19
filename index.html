@@ -29,62 +29,47 @@
   <body>
     <div class="grain" aria-hidden="true"></div>
 
-    <header class="site-header">
-      <nav class="site-nav" aria-label="Sections">
-        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="section-links">
-          Menu
-        </button>
-        <ul id="section-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#stack">Stack</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#journey">Journey</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+    <nav class="site-nav" aria-label="Sections">
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="section-links">
+        Menu
+      </button>
+      <ul id="section-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
 
-      <div class="top-links">
-        <button type="button" class="top-link-btn" data-resume-open aria-haspopup="dialog" aria-controls="resume-overlay">
-          Resume
-        </button>
-        <a href="mailto:aakash.vermaa06@gmail.com">Mail</a>
-        <a href="https://github.com/akaashvermaa" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a
-          href="https://www.linkedin.com/in/akashverma-dev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >LinkedIn</a
-        >
-      </div>
+    <header class="top-links">
+      <button type="button" class="top-link-btn" data-resume-open aria-haspopup="dialog" aria-controls="resume-overlay">
+        Resume
+      </button>
+      <a href="mailto:aakash.vermaa06@gmail.com">Mail</a>
+      <a href="https://github.com/akaashvermaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a
+        href="https://www.linkedin.com/in/akashverma-dev/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >LinkedIn</a
+      >
     </header>
 
     <main>
-      <!-- Hero. Portrait is assets/hero.jpg. -->
+      <!-- Hero. The portrait is assets/hero.jpg (see styles.css). -->
       <section class="hero">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <h1 class="name">
-              <span class="line"><span>Akash</span></span>
-              <span class="line"><span>Verma</span></span>
-            </h1>
-            <p class="hero-subtitle">IT Undergraduate &middot; Learning Backend Engineering &amp; LLM Systems.</p>
-            <p class="intro intro-lead">I build things to understand how they work.</p>
-            <p class="intro intro-quote">
-              A quiet life, meaningful work,<br />
-              and the freedom to choose both
-            </p>
-          </div>
-          <figure class="hero-media">
-            <img
-              src="assets/hero.jpg"
-              alt="Portrait of Akash Verma"
-              class="hero-portrait"
-              width="1122"
-              height="1402"
-              decoding="async"
-              fetchpriority="high"
-            />
-          </figure>
+        <div class="hero-photo" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <h1 class="name">
+            <span class="line"><span>Akash</span></span>
+            <span class="line"><span>Verma</span></span>
+          </h1>
+          <p class="intro intro-lead">I build things to understand how they work.</p>
+          <p class="intro intro-quote">
+            A quiet life, meaningful work,<br />
+            and the freedom to choose both
+          </p>
         </div>
         <dl class="hero-facts">
           <div>
