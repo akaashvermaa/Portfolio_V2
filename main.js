@@ -19,9 +19,11 @@ const spyObserver = new IntersectionObserver(
 
 sections.forEach((section) => section && spyObserver.observe(section));
 
-/* Scroll reveals: headings and content blocks fade up once as they enter the screen.
+/* Scroll reveals + lively scroll/pointer micro-interactions.
    Skipped entirely when the visitor prefers reduced motion. */
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!prefersReducedMotion) {
   const revealTargets = document.querySelectorAll(
     ".section .title, .about-lead, .contact-note, .split-row, .row.project, .stack-note, .site-footer",
   );
@@ -32,12 +34,12 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       entries
         .filter((entry) => entry.isIntersecting)
         .forEach((entry, i) => {
-          entry.target.style.setProperty("--reveal-delay", `${Math.min(i, 4) * 0.07}s`);
+          entry.target.style.setProperty("--reveal-delay", `${Math.min(i, 5) * 0.08}s`);
           entry.target.classList.add("is-in");
           revealObserver.unobserve(entry.target);
         });
     },
-    { rootMargin: "0px 0px -10% 0px" },
+    { rootMargin: "0px 0px -8% 0px" },
   );
 
   revealTargets.forEach((el) => {
@@ -45,6 +47,43 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     revealObserver.observe(el);
   });
   document.documentElement.classList.add("motion");
+
+  /* Top reading progress bar + subtle hero scroll parallax. */
+  const heroPhoto = document.querySelector(".hero-photo");
+  let scrollTicking = false;
+
+  function updateScrollEffects() {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+    document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
+
+    if (heroPhoto && scrollTop < window.innerHeight * 1.2) {
+      heroPhoto.style.setProperty("--hero-parallax", `${(scrollTop * 0.16).toFixed(1)}px`);
+    }
+    scrollTicking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollEffects);
+      }
+    },
+    { passive: true },
+  );
+  updateScrollEffects();
+
+  /* Cursor-following spotlight inside hovered project rows. */
+  document.querySelectorAll(".row.project").forEach((row) => {
+    row.addEventListener("pointermove", (event) => {
+      const rect = row.getBoundingClientRect();
+      row.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      row.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    });
+  });
 }
 
 /* Phone menu. */
