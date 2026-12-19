@@ -84,7 +84,7 @@ button:focus-visible {
   top: 0;
   right: 0;
   display: flex;
-  gap: 1.5rem;
+  gap: 1.15rem;
   padding: 1.5rem;
 }
 
@@ -188,57 +188,35 @@ button:focus-visible {
 .hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  min-height: 560px;
-  height: 100dvh;
-  padding: 0 1rem 3rem;
-  overflow: hidden;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100dvh;
+  padding: 5.5rem 1.5rem 3rem;
+  background: var(--bg);
 }
 
-/* Portrait: assets/hero.jpg. If it is missing, the hero falls back to flat black. */
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  background-color: var(--bg);
-  background-image: url("assets/hero.jpg");
-  background-size: cover;
-  background-position: center;
-  filter: grayscale(1);
-  /* Opens like a print frame from the left; the name follows. */
-  animation: unmask 0.9s var(--ease-out) both;
-}
-
-@keyframes unmask {
-  from {
-    clip-path: inset(0 0 0 30%);
-    opacity: 0;
-  }
-  to {
-    clip-path: inset(0);
-    opacity: 1;
-  }
-}
-
-/* Flat scrim so the name stays legible on a photo. */
-.hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.15);
+.hero-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 84rem;
+  margin: 0 auto;
 }
 
 .hero-copy {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 80rem;
 }
 
 .name {
   margin-left: -1px;
   font-weight: 600;
-  font-size: clamp(3.75rem, 16vw, 6rem);
-  line-height: 1;
+  font-size: clamp(3.25rem, 13vw, 5.25rem);
+  line-height: 0.98;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
@@ -261,31 +239,34 @@ button:focus-visible {
   margin-left: -0.014em;
 }
 
-/* Hero entrance, one composition of about 1.3s: the portrait opens (0s), the name
-   rises into its masks as it does (0.15s), the taglines drift up (0.5s) and the
-   strip fades in last (0.8s). Fill mode "both" holds each start state from the
-   first frame, so nothing flashes before its animation begins. */
+/* Hero entrance: subtle editorial reveal; disabled for prefers-reduced-motion. */
 .name .line > span {
   display: block;
-  animation: rise 0.9s var(--ease-out) 0.15s both;
+  animation: rise 0.85s var(--ease-out) 0.1s both;
 }
 
 .name .line:nth-child(2) > span {
-  animation-delay: 0.21s;
+  animation-delay: 0.16s;
+}
+
+.hero-subtitle {
+  margin-top: 1.25rem;
+  color: var(--text-faint);
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  animation: drift 0.6s var(--ease-out) 0.32s both;
 }
 
 .intro {
-  margin-top: 1.25rem;
+  margin-top: 1.75rem;
   color: var(--text);
-  font-size: clamp(1.25rem, 2.1vw, 2rem);
+  font-size: clamp(1.125rem, 1.75vw, 1.625rem);
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: -0.01em;
-  animation: drift 0.6s var(--ease-out) 0.5s both;
-}
-
-.intro.intro-quote {
-  animation-delay: 0.56s;
+  animation: drift 0.6s var(--ease-out) 0.42s both;
 }
 
 /* The statement leads; the quote under it is smaller and lighter. */
@@ -296,24 +277,46 @@ button:focus-visible {
 .intro.intro-quote {
   margin-top: 0.75rem;
   color: var(--text-soft);
-  font-size: clamp(1rem, 1.4vw, 1.375rem);
+  font-size: clamp(0.9375rem, 1.25vw, 1.1875rem);
   font-weight: 300;
-  line-height: 1.5;
+  line-height: 1.55;
+  animation-delay: 0.48s;
+}
+
+/* Portrait framed as a clean medium shot; natural aspect ratio preserved via object-fit: contain. */
+.hero-media {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  animation: fade 0.8s var(--ease-out) 0.2s both;
+}
+
+.hero-portrait {
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  max-height: 52dvh;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  /* Push near-black studio backdrop to pure #000 so it blends seamlessly with --bg. */
+  filter: grayscale(1) contrast(1.12) brightness(0.98);
+  mix-blend-mode: lighten;
 }
 
 /* Plain facts along the bottom edge; hidden on phones where space is tight. */
 .hero-facts {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
   display: none;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
-  padding: 1.5rem 3rem 2rem;
+  width: 100%;
+  max-width: 84rem;
+  margin: 2rem auto 0;
+  padding: 1.5rem 0 2rem;
   border-top: 1px solid var(--line);
-  animation: fade 0.5s ease-out 0.8s both;
+  animation: fade 0.5s ease-out 0.65s both;
 }
 
 .hero-facts dt {
@@ -324,6 +327,17 @@ button:focus-visible {
 .hero-facts dd {
   margin-top: 0.25rem;
   font-size: 1rem;
+}
+
+@keyframes unmask {
+  from {
+    clip-path: inset(0 0 0 30%);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
 }
 
 @keyframes rise {
@@ -647,16 +661,15 @@ button:focus-visible {
 
 @media (min-width: 768px) {
   .top-links {
-    padding: 2.5rem;
+    gap: 1.5rem;
+    padding: 2rem 3rem;
   }
 
-  /* Section links move to a vertical list on the right edge. */
+  /* Section links sit horizontally in the top-left navigation. */
   .site-nav {
-    top: 50%;
-    right: 2.5rem;
-    left: auto;
-    padding: 0;
-    transform: translateY(-50%);
+    top: 0;
+    left: 0;
+    padding: 2rem 3rem;
   }
 
   .menu-btn {
@@ -664,26 +677,43 @@ button:focus-visible {
   }
 
   .site-nav ul {
-    align-items: flex-end;
-    gap: 1rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
     margin-top: 0;
     opacity: 1;
     transform: none;
     visibility: visible;
   }
 
-  /* Extra bottom padding lifts the centred name above the middle of the screen. */
+  .site-nav a {
+    padding: 0;
+  }
+
+  .site-nav a::after {
+    bottom: -2px;
+  }
+
   .hero {
-    align-items: center;
-    padding: 0 3rem 8rem;
+    padding: 6.5rem 3rem 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    gap: 2.5rem;
   }
 
   .name {
-    font-size: clamp(5rem, 10vw, 10rem);
+    font-size: clamp(3.75rem, 7vw, 6.75rem);
   }
 
-  .intro {
-    margin-top: 1.5rem;
+  .hero-media {
+    justify-content: flex-end;
+  }
+
+  .hero-portrait {
+    max-width: 24rem;
+    max-height: min(64dvh, 33rem);
   }
 
   .hero-facts {
@@ -701,13 +731,38 @@ button:focus-visible {
 }
 
 @media (min-width: 1024px) {
+  .top-links {
+    padding: 2.25rem 4rem;
+  }
+
+  .site-nav {
+    padding: 2.25rem 4rem;
+  }
+
+  .site-nav ul {
+    gap: 1.75rem;
+  }
+
   .hero {
-    padding: 0 4rem 8rem;
+    padding: 7rem 4rem 0;
+  }
+
+  .hero-grid {
+    gap: 4rem;
+    max-width: none;
   }
 
   .hero-facts {
-    padding-left: 4rem;
-    padding-right: 4rem;
+    max-width: none;
+  }
+
+  .name {
+    font-size: clamp(4.75rem, 7.2vw, 7.5rem);
+  }
+
+  .hero-portrait {
+    max-width: 27rem;
+    max-height: min(66dvh, 36rem);
   }
 
   /* Heading on the left, held in view while the text on the right scrolls past. */
@@ -727,10 +782,9 @@ button:focus-visible {
     gap: 2rem;
   }
 
-  /* Sections line up with the hero's left edge, and their rules run on to the same
-     right edge as the side links, the way the hero's bottom rule does. */
+  /* Sections line up symmetrically with the hero's horizontal edges. */
   .section {
-    padding: 8rem 2.5rem 8rem 4rem;
+    padding: 8rem 4rem;
   }
 
   .wrap {
@@ -757,20 +811,6 @@ button:focus-visible {
 
   .row-title {
     font-size: 1.875rem;
-  }
-
-  /* The rules reach the right edge; the text inside stays clear of the side links. */
-  .row,
-  .split-row {
-    padding-right: 8rem;
-  }
-}
-
-/* On a tall phone screen only a narrow slice of the wide photo shows;
-   shift the crop right so it lands on the face instead of the empty left side. */
-@media (max-width: 767px) {
-  .hero-photo {
-    background-position: 90% center;
   }
 }
 
@@ -800,7 +840,7 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-photo {
+  .hero-media {
     animation: none;
   }
 
@@ -811,6 +851,7 @@ button:focus-visible {
   }
 
   .name .line > span,
+  .hero-subtitle,
   .intro,
   .hero-facts {
     animation: none;
