@@ -805,6 +805,7 @@ button:focus-visible {
   }
 
   .top-links a::after,
+  .top-link-btn::after,
   .site-nav a::after {
     transition: none;
   }
@@ -1231,8 +1232,7 @@ body.resume-open {
   }
 
   .resume-bar,
-  .resume-lens,
-  .resume-spec {
+  .resume-lens-pills {
     display: none !important;
   }
 
@@ -1246,28 +1246,36 @@ body.resume-open {
     max-width: none;
   }
 
-  .resume-item.is-dimmed,
-  .resume-stack-cell.is-dimmed {
+  .cv-card,
+  .cv-summary-block,
+  .cv-project-card {
+    background: #ffffff;
+    border-color: #d4d4d4;
+  }
+
+  .cv-project-card.is-dimmed,
+  .cv-skill-group.is-dimmed {
     opacity: 1;
   }
 
-  .resume-hero,
-  .resume-section,
-  .resume-item,
-  .resume-stack-cell,
-  .resume-meta-list li {
+  .cv-contact-list,
+  .cv-edu-meta,
+  .cv-skill-group {
     border-color: #d4d4d4;
   }
 
   .resume-kicker,
-  .resume-role,
-  .resume-meta-label,
-  .resume-section-title,
-  .resume-summary,
-  .resume-item-sub,
-  .resume-item-date,
-  .resume-item-desc,
-  .resume-stack-cell p,
+  .cv-role,
+  .cv-label,
+  .cv-card-title,
+  .cv-block-title,
+  .cv-edu-degree,
+  .cv-edu-meta,
+  .cv-coursework,
+  .cv-skill-items,
+  .cv-summary-text,
+  .cv-project-links,
+  .resume-bullets,
   .tags li {
     color: #333333;
   }
